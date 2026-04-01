@@ -1,28 +1,33 @@
 import {registerAdminService,loginAdminService,} from "./auth.service.js";
-import { successResponse, errorResponse } from "../../utils/response.js";
+import { successResponse } from "../../utils/response.js";
+import asyncHandler from "express-async-handler";
 
 // REGISTER
-export const registerAdmin = async (req, res) => {
-  try {
-    const { email, password } = req.body;
+export const registerAdmin = asyncHandler(async (req, res) => {
+  const { email, password } = req.body;
 
-    const admin = await registerAdminService(email, password);
+  const admin = await registerAdminService(email, password);
 
-    return successResponse(res, admin, "Admin registered", 201);
-  } catch (error) {
-    return errorResponse(res, error.message, 400);
+  if (!admin) {
+    const err = new Error("Admin registration failed");
+    err.status = 400;
+    throw err;
   }
-};
+
+  return successResponse(res, admin, "Admin registered", 201);
+});
 
 // LOGIN
-export const loginAdmin = async (req, res) => {
-  try {
-    const { email, password } = req.body;
+export const loginAdmin = asyncHandler(async (req, res) => {
+  const { email, password } = req.body;
 
-    const token = await loginAdminService(email, password);
+  const token = await loginAdminService(email, password);
 
-    return successResponse(res, { token }, "Login successful");
-  } catch (error) {
-    return errorResponse(res, error.message, 401);
+  if (!token) {
+    const err = new Error("Invalid credentials");
+    err.status = 401;
+    throw err;
   }
-};
+
+  return successResponse(res, { token }, "Login successful");
+});

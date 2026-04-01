@@ -11,8 +11,11 @@ const generateToken = (id, role) => {
 
 export const registerAdminService = async (email, password) => {
   const existing = await Admin.findOne({ email });
+
   if (existing) {
-    throw new Error("Admin already exists");
+    const err = new Error("Admin already exists");
+    err.status = 400;
+    throw err;
   }
 
   const hashedPassword = await bcrypt.hash(password, 10);
@@ -22,18 +25,28 @@ export const registerAdminService = async (email, password) => {
     password: hashedPassword,
   });
 
-  return admin;
+  return {
+    _id: admin._id,
+    email: admin.email,
+    role: admin.role,
+  };
 };
 
 export const loginAdminService = async (email, password) => {
   const admin = await Admin.findOne({ email });
+
   if (!admin) {
-    throw new Error("Invalid credentials");
+    const err = new Error("Invalid credentials");
+    err.status = 401;
+    throw err;
   }
 
   const isMatch = await bcrypt.compare(password, admin.password);
+
   if (!isMatch) {
-    throw new Error("Invalid credentials");
+    const err = new Error("Invalid credentials");
+    err.status = 401;
+    throw err;
   }
 
   const token = generateToken(admin._id, admin.role);
