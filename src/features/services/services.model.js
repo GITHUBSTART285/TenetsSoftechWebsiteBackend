@@ -17,9 +17,17 @@ const servicesSchema = new mongoose.Schema(
       trim: true,
     },
 
-    image: {
+    //  Singal (main image)
+    thumbnail: {
       type: String,
     },
+
+    // (multiple images)
+    gallery: [
+      {
+        type: String,
+      },
+    ],
 
     isActive: {
       type: Boolean,
@@ -29,10 +37,8 @@ const servicesSchema = new mongoose.Schema(
   {
     timestamps: true,
   }
-);
+ );
 
-
-
-const Service = mongoose.model("Service", servicesSchema);
+ const Service = mongoose.model("Service", servicesSchema);
 
 export default Service;

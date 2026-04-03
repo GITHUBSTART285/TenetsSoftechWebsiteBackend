@@ -1,9 +1,14 @@
 import Joi from "joi";
 
 export const contactSchema = Joi.object({
-  name: Joi.string().min(3).required().messages({
-    "string.empty": "Name is required",
-    "string.min": "Name must be at least 3 characters",
+  firstName: Joi.string().min(2).required().messages({
+    "string.empty": "First name is required",
+    "string.min": "First name must be at least 2 characters",
+  }),
+
+  lastName: Joi.string().min(2).required().messages({
+    "string.empty": "Last name is required",
+    "string.min": "Last name must be at least 2 characters",
   }),
 
   email: Joi.string().email().required().messages({

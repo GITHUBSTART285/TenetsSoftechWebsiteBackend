@@ -3,12 +3,14 @@ import sendEmail from "../../utils/sendEmail.js";
 import { successResponse } from "../../utils/response.js";
 import asyncHandler from "express-async-handler";
 
+
 // CREATE
 export const createContact = asyncHandler(async (req, res) => {
-  const { name, email, phone, message } = req.body;
+  const { firstName, lastName, email, phone, message } = req.body;
 
   const contact = await Contact.create({
-    name,
+    firstName,
+    lastName,
     email,
     phone,
     message,
@@ -20,9 +22,14 @@ export const createContact = asyncHandler(async (req, res) => {
     throw err;
   }
 
-  // email (fail ho to bhi continue)
+  //  email (fail ho to bhi continue)
   try {
-    await sendEmail({ name, email, phone, message });
+    await sendEmail({
+      name: `${firstName} ${lastName}`, 
+      email,
+      phone,
+      message,
+    });
   } catch (err) {
     console.error("Email failed but contact saved");
   }
