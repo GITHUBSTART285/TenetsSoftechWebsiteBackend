@@ -1,5 +1,6 @@
 import Joi from "joi";
 
+// CREATE CONTACT VALIDATION
 export const contactSchema = Joi.object({
   firstName: Joi.string().min(2).required().messages({
     "string.empty": "First name is required",
@@ -26,4 +27,15 @@ export const contactSchema = Joi.object({
     "string.min": "Message must be at least 10 characters",
     "string.empty": "Message is required",
   }),
+});
+
+// UPDATE STATUS VALIDATION
+export const updateStatusSchema = Joi.object({
+  status: Joi.string()
+    .valid("new", "contacted", "closed")
+    .required()
+    .messages({
+      "any.only": "Invalid status value",
+      "string.empty": "Status is required",
+    }),
 });

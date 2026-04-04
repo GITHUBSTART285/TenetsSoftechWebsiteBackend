@@ -2,6 +2,7 @@ import Contact from "./contact.model.js";
 import sendEmail from "../../utils/sendEmail.js";
 import { successResponse } from "../../utils/response.js";
 import asyncHandler from "express-async-handler";
+import { updateStatusSchema } from "../../validations/contact.validation.js";
 
 
 // CREATE
@@ -22,7 +23,7 @@ export const createContact = asyncHandler(async (req, res) => {
     throw err;
   }
 
-  //  email (fail ho to bhi continue)
+  //  email (Email fail but contact save )
   try {
     await sendEmail({
       name: `${firstName} ${lastName}`, 
@@ -42,17 +43,52 @@ export const createContact = asyncHandler(async (req, res) => {
   );
 });
 
-// GET ALL
+// GET ALL (with filter)
 export const getAllContacts = asyncHandler(async (req, res) => {
-  const contacts = await Contact.find().sort({ createdAt: -1 });
+  const { status } = req.query;
 
-  if (!contacts) {
-    const err = new Error("No contacts found");
+  let filter = {};
+
+  //  filter apply
+  if (status) {
+    filter.status = status;
+  }
+
+  const contacts = await Contact.find(filter).sort({ createdAt: -1 });
+
+  return successResponse(res, contacts, "Contacts fetched");
+});
+
+
+// UPDATE STATUS
+export const updateContactStatus = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+
+  // VALIDATION
+  const { error } = updateStatusSchema.validate(req.body);
+
+  if (error) {
+    const err = new Error(error.details[0].message);
+    err.status = 400;
+    throw err;
+  }
+
+  const { status } = req.body;
+
+  const contact = await Contact.findById(id);
+
+  if (!contact) {
+    const err = new Error("Contact not found");
     err.status = 404;
     throw err;
   }
 
-  return successResponse(res, contacts, "Contacts fetched");
+  // SAFE UPDATE
+  contact.status = status;
+
+  await contact.save();
+
+  return successResponse(res, contact, "Status updated");
 });
 
 // DELETE

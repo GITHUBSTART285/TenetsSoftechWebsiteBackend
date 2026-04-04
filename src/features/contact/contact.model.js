@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { CONTACT_STATUS } from "../../constants/contactStatus.js";
 
 const contactSchema = new mongoose.Schema(
   {
@@ -34,6 +35,12 @@ const contactSchema = new mongoose.Schema(
       required: [true, "Message is required"],
       minlength: [10, "Message must be at least 10 characters"],
     },
+
+   status: {
+  type: String,
+  enum: Object.values(CONTACT_STATUS),
+  default: CONTACT_STATUS.NEW,
+},
   },
   {
     timestamps: true,
