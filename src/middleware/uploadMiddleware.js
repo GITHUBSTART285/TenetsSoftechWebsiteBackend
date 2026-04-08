@@ -12,4 +12,10 @@ const storage = new CloudinaryStorage({
 
 const upload = multer({ storage });
 
+//  IMPORTANT FIX
+export const uploadFields = upload.fields([
+  { name: "thumbnail", maxCount: 1 },
+  { name: "gallery", maxCount: 5 },
+]);
+
 export default upload;

@@ -1,4 +1,6 @@
 import express from "express";
+import upload from "../../middleware/uploadMiddleware.js";
+
 import {
   createProject,
   getAllProjects,
@@ -9,10 +11,26 @@ import {
 
 const router = express.Router();
 
-router.post("/", createProject);
+//  CREATE (thumbnail + gallery)
+router.post(
+  "/",
+  upload.fields([
+    { name: "thumbnail", maxCount: 1 },
+    { name: "gallery", maxCount: 10 }
+  ]),
+  createProject
+);
+
 router.get("/", getAllProjects);
 router.get("/:id", getProjectById);
-router.patch("/:id", updateProject);
+router.patch(
+  "/:id",
+  upload.fields([
+    { name: "thumbnail", maxCount: 1 },
+    { name: "gallery", maxCount: 10 }
+  ]),
+  updateProject
+);
 router.delete("/:id", deleteProject);
 
 export default router;

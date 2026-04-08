@@ -13,13 +13,34 @@ const projectSchema = new mongoose.Schema(
       default: "",
     },
 
-    images: {
-      type: [String], // array of image URLs
-      default: [],
+    //  thumbnail (url + public_id)
+    thumbnail: {
+      url: {
+        type: String,
+        default: "",
+      },
+      public_id: {
+        type: String,
+        default: "",
+      },
     },
 
+    //  gallery (multiple images)
+    images: [
+      {
+        url: {
+          type: String,
+          default: "",
+        },
+        public_id: {
+          type: String,
+          default: "",
+        },
+      },
+    ],
+
     technologies: {
-      type: [String], // array like ["Node.js", "React"]
+      type: [String],
       default: [],
     },
 
@@ -34,7 +55,7 @@ const projectSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true, // createdAt & updatedAt
+    timestamps: true,
   }
 );
 

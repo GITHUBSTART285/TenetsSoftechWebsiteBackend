@@ -7,29 +7,19 @@ import {
   deleteProjectService
 } from "./project.service.js";
 
-// CREATE
+//  CREATE
 export const createProject = async (req, res) => {
   try {
-    const { title, description } = req.body;
-
-    if (!title || !description) {
-      return res.status(400).json({
-        success: false,
-        message: "Title and description are required"
-      });
-    }
-
-    const project = await createProjectService(req.body);
+    const project = await createProjectService(req.body, req.files);
 
     return res.status(201).json({
       success: true,
-      data: project
+      data: project,
     });
-
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: error.message
+      message: error.message,
     });
   }
 };
@@ -41,18 +31,17 @@ export const getAllProjects = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      data: projects
+      data: projects,
     });
-
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: error.message
+      message: error.message,
     });
   }
 };
 
-// GET BY ID ✅
+//  GET BY ID
 export const getProjectById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -60,7 +49,7 @@ export const getProjectById = async (req, res) => {
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid ID"
+        message: "Invalid ID",
       });
     }
 
@@ -69,24 +58,23 @@ export const getProjectById = async (req, res) => {
     if (!project) {
       return res.status(404).json({
         success: false,
-        message: "Project not found"
+        message: "Project not found",
       });
     }
 
     return res.status(200).json({
       success: true,
-      data: project
+      data: project,
     });
-
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: error.message
+      message: error.message,
     });
   }
 };
 
-// UPDATE
+//  UPDATE
 export const updateProject = async (req, res) => {
   try {
     const { id } = req.params;
@@ -94,33 +82,32 @@ export const updateProject = async (req, res) => {
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid ID"
+        message: "Invalid ID",
       });
     }
 
-    const project = await updateProjectService(id, req.body);
+    const project = await updateProjectService(id, req.body, req.files);
 
     if (!project) {
       return res.status(404).json({
         success: false,
-        message: "Project not found"
+        message: "Project not found",
       });
     }
 
     return res.status(200).json({
       success: true,
-      data: project
+      data: project,
     });
-
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: error.message
+      message: error.message,
     });
   }
 };
 
-// DELETE
+//  DELETE
 export const deleteProject = async (req, res) => {
   try {
     const { id } = req.params;
@@ -128,7 +115,7 @@ export const deleteProject = async (req, res) => {
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid ID"
+        message: "Invalid ID",
       });
     }
 
@@ -137,19 +124,18 @@ export const deleteProject = async (req, res) => {
     if (!project) {
       return res.status(404).json({
         success: false,
-        message: "Project not found"
+        message: "Project not found",
       });
     }
 
     return res.status(200).json({
       success: true,
-      message: "Project deleted successfully"
+      message: "Project deleted successfully",
     });
-
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: error.message
+      message: error.message,
     });
   }
 };

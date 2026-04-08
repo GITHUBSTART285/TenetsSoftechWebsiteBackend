@@ -13,7 +13,7 @@ export const getReviewsService = async () => {
   return await Review.find();
 };
 
-// GET BY ID  ✅ (ADD THIS)
+// GET BY ID 
 export const getReviewByIdService = async (id) => {
   const review = await Review.findById(id);
 
